@@ -17,3 +17,11 @@ con.sql("""
     GROUP BY score
     ORDER BY n DESC
 """).show()
+
+con.sql("""
+    SELECT measure_id, measure_name, score, COUNT(*) AS n
+    FROM raw.timely_effective_care
+    WHERE score IN ('low', 'medium', 'high', 'very high')
+    GROUP BY ALL
+    ORDER BY measure_id, n DESC
+""").show()
