@@ -17,7 +17,7 @@ cleaned as (
         try_cast(score as double)                          as score_value,
 
         -- EDV reports a size category instead of a number
-        case when measure_id = 'EDV' and score <> 'Not Available' then score end as score_category,
+        case when measure_id = 'EDV' then score end        as score_category,
 
         score = 'Not Available'                            as is_not_available,
         try_cast(_sample as integer)                        as sample_size,

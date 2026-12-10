@@ -1,0 +1,30 @@
+-- One row per hospital per measure. Complication and mortality rates with confidence intervals.
+with source as (
+
+    select * from {{ source('cms_raw', 'unplanned_visits') }}
+
+),
+
+cleaned as (
+
+    select
+        facility_id,
+        measure_id,
+        measure_name,        
+        try_cast(score as double)                          as score_value,
+        score = 'Not Available'                            as is_not_available,
+        try_strptime(start_date, '%m/%d/%Y')::date         as period_start,
+        try_strptime(end_date, '%m/%d/%Y')::date           as period_end,
+        try_cast(denominator as integer),
+        try_cast(lower_estimate as integer),
+        try_cast(lower_estimate as integer),
+        nullif(footnote, ''),
+        compared_to_national,
+        cast(cms_release as date)                          as cms_release,
+        source_file
+
+    from source
+
+)
+
+select * from cleaned

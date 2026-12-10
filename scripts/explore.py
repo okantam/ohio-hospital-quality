@@ -53,16 +53,46 @@ con = duckdb.connect("warehouse.duckdb", read_only=True)
 #     FROM main.stg_hospital_general_info
 # """).show()
 
+# con.sql("""
+#     SELECT facility_name, facility_id, city
+#     FROM main.stg_hospital_general_info
+#     WHERE state = 'OH'
+#       AND facility_name IN (
+#           SELECT facility_name
+#           FROM main.stg_hospital_general_info
+#           WHERE state = 'OH'
+#           GROUP BY facility_name
+#           HAVING COUNT(*) > 1
+#       )
+#     ORDER BY facility_name
+# """).show()
+
+
+
+# con.sql("""
+#     SELECT
+#         COUNT(*)                                          AS total_rows,
+#         COUNT(score_value)                                AS numeric_scores,
+#         SUM(CASE WHEN is_not_available THEN 1 ELSE 0 END) AS not_available,
+#         COUNT(*) - COUNT(period_start)                    AS missing_start_dates
+#     FROM main.stg_complications_deaths
+# """).show()
+
+
+
+# con.sql("""
+#     SELECT
+#         COUNT(*)                                          AS total_rows,
+#         COUNT(score_value)                                AS numeric_scores,
+#         SUM(CASE WHEN is_not_available THEN 1 ELSE 0 END) AS not_available,
+#         COUNT(*) - COUNT(period_start)                    AS missing_start_dates
+#     FROM main.stg_unplanned_visits
+# """).show()
+
+
 con.sql("""
-    SELECT facility_name, facility_id, city
-    FROM main.stg_hospital_general_info
-    WHERE state = 'OH'
-      AND facility_name IN (
-          SELECT facility_name
-          FROM main.stg_hospital_general_info
-          WHERE state = 'OH'
-          GROUP BY facility_name
-          HAVING COUNT(*) > 1
-      )
-    ORDER BY facility_name
+    SELECT compared_to_national, COUNT(*) AS n
+    FROM main.stg_complications_deaths
+    GROUP BY 1
+    ORDER BY n DESC
 """).show()
