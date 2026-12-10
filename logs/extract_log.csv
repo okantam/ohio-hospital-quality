@@ -1,0 +1,6 @@
+run_at_utc,dataset_id,name,cms_modified,status,rows,columns,file
+2026-12-10T15:42:57+00:00,xubh-q36u,hospital_general_info,2026-10-26,downloaded,5435,38,data/raw/hospital_general_info_2026-10-26.csv
+2026-12-10T15:42:59+00:00,yv7e-xc69,timely_effective_care,2026-10-19,downloaded,161313,16,data/raw/timely_effective_care_2026-10-19.csv
+2026-12-10T15:43:00+00:00,ynj2-r877,complications_deaths,2026-11-20,downloaded,95740,18,data/raw/complications_deaths_2026-11-20.csv
+2026-12-10T15:43:00+00:00,632h-zaca,unplanned_visits,2026-10-20,downloaded,67018,20,data/raw/unplanned_visits_2026-10-20.csv
+2026-12-10T15:43:03+00:00,dgck-syfz,hcahps,2026-10-19,downloaded,512209,22,data/raw/hcahps_2026-10-19.csv
