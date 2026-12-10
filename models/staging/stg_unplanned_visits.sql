@@ -20,6 +20,14 @@ cleaned as (
         try_cast(lower_estimate as integer),
         nullif(footnote, ''),
         compared_to_national,
+        case
+        when lower(compared_to_national) like 'better%' then 'better'
+        when lower(compared_to_national) like 'no different%' then 'no_different'
+        when lower(compared_to_national) like 'worse%' then 'worse'
+        when lower(compared_to_national) like 'number of cases too small%' then 'too_few_cases'
+        when lower(compared_to_national) like 'not available%' then 'not_available'
+        else 'unmapped'
+        end as comparison_category,
         cast(cms_release as date)                          as cms_release,
         source_file
 

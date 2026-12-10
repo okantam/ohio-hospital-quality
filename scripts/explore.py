@@ -90,9 +90,31 @@ con = duckdb.connect("warehouse.duckdb", read_only=True)
 # """).show()
 
 
+# con.sql("""
+#     SELECT compared_to_national, COUNT(*) AS n
+#     FROM main.stg_complications_deaths
+#     GROUP BY 1
+#     ORDER BY n DESC
+# """).show()
+
+# con.sql("""
+#     SELECT compared_to_national, COUNT(*) AS n
+#     FROM main.stg_unplanned_visits
+#     GROUP BY 1
+#     ORDER BY n DESC
+# """).show()
+
 con.sql("""
-    SELECT compared_to_national, COUNT(*) AS n
-    FROM main.stg_complications_deaths
-    GROUP BY 1
-    ORDER BY n DESC
+    SELECT comparison_category, compared_to_national,COUNT(*) AS n
+    FROM main.stg_unplanned_visits
+    GROUP BY ALL
+    ORDER BY comparison_category, n DESC
 """).show()
+
+con.sql("""
+    SELECT comparison_category, compared_to_national,COUNT(*) AS n
+    FROM main.stg_complications_deaths
+    GROUP BY ALL
+    ORDER BY comparison_category, n DESC
+""").show()
+
