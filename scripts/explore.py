@@ -25,3 +25,15 @@ con.sql("""
     GROUP BY ALL
     ORDER BY measure_id, n DESC
 """).show()
+
+con.sql("DESCRIBE raw.timely_effective_care").show()
+
+con.sql("""
+    SELECT
+        COUNT(*)                                          AS total_rows,
+        COUNT(score_value)                                AS numeric_scores,
+        COUNT(score_category)                             AS edv_categories,
+        SUM(CASE WHEN is_not_available THEN 1 ELSE 0 END) AS not_available,
+        COUNT(*) - COUNT(period_start)                    AS missing_start_dates
+    FROM main.stg_timely_effective_care
+""").show()

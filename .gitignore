@@ -227,3 +227,9 @@ data/raw/
 *.duckdb
 
 .DS_Store
+
+target/
+dbt_packages/
+logs/dbt.log
+
+.user.yml

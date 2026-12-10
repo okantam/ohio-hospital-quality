@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: cms_raw
+    schema: raw
+    tables:
+      - name: hospital_general_info
+      - name: timely_effective_care
+      - name: complications_deaths
+      - name: unplanned_visits
+      - name: hcahps

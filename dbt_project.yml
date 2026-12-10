@@ -1,0 +1,10 @@
+name: 'ohio_hospital_quality'
+version: '1.0.0'
+profile: 'ohio_hospital_quality'
+
+model-paths: ["models"]
+
+models:
+  ohio_hospital_quality:
+    staging:
+      +materialized: view
